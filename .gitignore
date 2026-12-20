@@ -1,0 +1,21 @@
+# Dépendances
+node_modules/
+
+# Build et caches
+dist/
+coverage/
+.angular/
+*.tsbuildinfo
+
+# Variables d'environnement : seul le modèle est versionné
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Éditeurs et OS
+.idea/
+.vscode/
+.DS_Store
