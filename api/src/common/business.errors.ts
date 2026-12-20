@@ -7,3 +7,6 @@ export abstract class BusinessError extends Error {
 export abstract class EntityNotFoundError extends BusinessError {}
 
 export abstract class BusinessRuleError extends BusinessError {}
+
+// the request was fine, but the data changed in the meantime
+export abstract class ConflictError extends BusinessError {}

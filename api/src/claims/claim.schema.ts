@@ -67,3 +67,8 @@ export class Claim {
 }
 
 export const ClaimSchema = SchemaFactory.createForClass(Claim);
+
+// one per way of listing claims, with the sort included so Mongo doesn't sort in memory
+ClaimSchema.index({ createdAt: -1, _id: -1 });
+ClaimSchema.index({ status: 1, createdAt: -1, _id: -1 });
+ClaimSchema.index({ customerId: 1, createdAt: -1, _id: -1 });
