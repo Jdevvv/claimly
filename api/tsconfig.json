@@ -11,7 +11,8 @@
     // DTOs and schemas are filled in by the framework, not by a constructor
     "strictPropertyInitialization": false,
     "sourceMap": true,
+    "rootDir": ".",
     "outDir": "./dist"
   },
-  "include": ["src"]
+  "include": ["src", "test"]
 }
