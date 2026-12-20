@@ -1,6 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
 import { HealthCheck, HealthCheckService, MongooseHealthIndicator } from '@nestjs/terminus';
+import { Public } from '../auth/auth.decorators.js';
 
+// probes don't send a user id
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(
