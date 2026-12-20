@@ -9,5 +9,6 @@ import { ContractsService } from './contracts.service.js';
   imports: [MongooseModule.forFeature([{ name: Contract.name, schema: ContractSchema }])],
   controllers: [ContractsController],
   providers: [ContractsService, ContractsRepository],
+  exports: [ContractsService],
 })
 export class ContractsModule {}

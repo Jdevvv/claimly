@@ -53,6 +53,7 @@ async function seed(): Promise<void> {
 
   try {
     // wipe first so we can rerun this without duplicates
+    await connection.collection('claims').deleteMany({});
     await connection.collection('users').deleteMany({});
     await connection.collection('contracts').deleteMany({});
     await connection.collection('users').insertMany(users);
