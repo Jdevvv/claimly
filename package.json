@@ -1,5 +1,5 @@
 {
-  "name": "mysinistre",
+  "name": "claimly",
   "version": "0.1.0",
   "private": true,
   "description": "Déclaration et suivi de sinistres d'assurance (NestJS, Angular, MongoDB)",

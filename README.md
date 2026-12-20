@@ -1,20 +1,20 @@
-# MySinistre
+# Claimly
 
 Application de déclaration et de suivi de sinistres pour une assurance habitation et auto.
 
-Projet d'apprentissage, construit étape par étape : NestJS et MongoDB côté API, Angular côté front, Docker pour l'exécution.
+Stack : NestJS et MongoDB côté API, Angular côté front, Docker pour l'exécution.
 
 ## Fonctionnalités visées
 
 **Client**
 
-- consulter ses contrats ;
-- déclarer un sinistre sur un contrat ;
+- consulter ses contrats
+- déclarer un sinistre sur un contrat
 - suivre ses sinistres et leur statut.
 
 **Gestionnaire**
 
-- consulter tous les sinistres ;
+- consulter tous les sinistres
 - faire évoluer leur statut.
 
 ## Règles métier
