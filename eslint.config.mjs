@@ -11,12 +11,12 @@ export default defineConfig(
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
-        // Rattache chaque fichier au tsconfig le plus proche (api/ ou web/).
+        // picks the closest tsconfig for each file (api/ or web/)
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
   },
-  // En dernier : désactive les règles de style qui entreraient en conflit avec Prettier.
+  // keep this last, it turns off the rules that clash with Prettier
   prettier,
 );

@@ -1,16 +1,20 @@
 import { plainToInstance, Type } from 'class-transformer';
-import { IsIn, IsInt, Max, Min, validateSync } from 'class-validator';
+import { IsIn, IsInt, Matches, Max, Min, validateSync } from 'class-validator';
 
 export class EnvironmentVariables {
   @IsIn(['development', 'test', 'production'])
   NODE_ENV: 'development' | 'test' | 'production' = 'development';
 
-  // Une variable d'environnement est toujours une chaîne : on la convertit avant de la valider.
+  // env vars are always strings, so convert before validating
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(65535)
   PORT: number = 3000;
+
+  // no default on purpose, better to crash than hit the wrong database
+  @Matches(/^mongodb(\+srv)?:\/\//, { message: 'MONGODB_URI must be a MongoDB connection string' })
+  MONGODB_URI: string;
 }
 
 export function validateEnv(raw: Record<string, unknown>): EnvironmentVariables {
@@ -19,7 +23,7 @@ export function validateEnv(raw: Record<string, unknown>): EnvironmentVariables 
 
   if (errors.length > 0) {
     const details = errors.flatMap((error) => Object.values(error.constraints ?? {}));
-    throw new Error(`Configuration invalide :\n- ${details.join('\n- ')}`);
+    throw new Error(`Invalid configuration:\n- ${details.join('\n- ')}`);
   }
 
   return env;

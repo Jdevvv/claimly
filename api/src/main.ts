@@ -5,7 +5,7 @@ import type { EnvironmentVariables } from './config/env.validation.js';
 
 const app = await NestFactory.create(AppModule);
 
-// Ferme proprement les connexions quand Docker ou Kubernetes envoie SIGTERM.
+// close connections cleanly when Docker or Kubernetes sends SIGTERM
 app.enableShutdownHooks();
 
 const config = app.get<ConfigService<EnvironmentVariables, true>>(ConfigService);
