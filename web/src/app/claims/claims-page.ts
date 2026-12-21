@@ -1,25 +1,21 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ContractsApi } from '../contracts/contracts.api';
-import { ClaimStatusBadge } from './claim-status-badge';
-import { CLAIM_STATUS_LABELS, CLAIM_TYPE_LABELS } from './claim.model';
+import { Pagination } from '../shared/pagination';
+import { ClaimCard } from './claim-card';
 import { ClaimsApi } from './claims.api';
 
 const PAGE_SIZE = 10;
 
 @Component({
   selector: 'app-claims-page',
-  imports: [ClaimStatusBadge, CurrencyPipe, DatePipe, RouterLink],
+  imports: [ClaimCard, Pagination, RouterLink],
   templateUrl: './claims-page.html',
 })
 export class ClaimsPage {
   private readonly claimsApi = inject(ClaimsApi);
   private readonly contractsApi = inject(ContractsApi);
-
-  protected readonly typeLabels = CLAIM_TYPE_LABELS;
-  protected readonly statusLabels = CLAIM_STATUS_LABELS;
 
   protected readonly page = signal(1);
 

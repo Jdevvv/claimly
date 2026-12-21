@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h1>Tous les sinistres</h1>
+  <label>
+    Statut
+    <select #statusSelect (change)="filterBy(statusSelect.value)">
+      <option value="">Tous</option>
+      @for (option of statuses; track option[0]) {
+        <option [value]="option[0]">{{ option[1] }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (actionError(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+
+<!-- hasValue first, so the list stays on screen while it reloads -->
+@if (claims.hasValue()) {
+  <ul class="cards">
+    @for (claim of claims.value().items; track claim.id) {
+      <li>
+        <app-claim-card [claim]="claim">
+          @if (claim.allowedTransitions.length > 0) {
+            <div class="actions">
+              @for (next of claim.allowedTransitions; track next) {
+                <button
+                  type="button"
+                  class="button"
+                  [class.button-danger]="next === 'REJECTED'"
+                  [disabled]="updatingId() !== null"
+                  (click)="changeStatus(claim, next)"
+                >
+                  {{ actionLabels[next] }}
+                </button>
+              }
+            </div>
+          }
+        </app-claim-card>
+      </li>
+    } @empty {
+      <li>Aucun sinistre.</li>
+    }
+  </ul>
+
+  <app-pagination [(page)]="page" [pageCount]="pageCount()" />
+} @else if (claims.error()) {
+  <p class="error" role="alert">Impossible de charger les sinistres.</p>
+} @else {
+  <p>Chargement…</p>
+}

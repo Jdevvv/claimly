@@ -1,5 +1,8 @@
 export type ClaimStatus = 'DECLARED' | 'IN_REVIEW' | 'ACCEPTED' | 'REJECTED' | 'CLOSED';
 
+// a claim starts as DECLARED and never goes back to it
+export type NextStatus = Exclude<ClaimStatus, 'DECLARED'>;
+
 export type ClaimType =
   'WATER_DAMAGE' | 'FIRE' | 'THEFT' | 'COLLISION' | 'GLASS_BREAKAGE' | 'OTHER';
 
@@ -18,7 +21,7 @@ export interface Claim {
   description: string;
   estimatedAmount: number;
   status: ClaimStatus;
-  allowedTransitions: ClaimStatus[];
+  allowedTransitions: NextStatus[];
   history: StatusChange[];
   createdAt: string;
 }

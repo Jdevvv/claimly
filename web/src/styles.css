@@ -53,6 +53,10 @@ body {
   border-radius: 0.5rem;
 }
 
+.card > .actions {
+  margin-top: 1rem;
+}
+
 .card h2 {
   margin: 0;
   font-size: 1.1rem;
@@ -96,6 +100,10 @@ button {
   color: white;
   text-decoration: none;
   cursor: pointer;
+}
+
+.button-danger {
+  background: var(--color-danger);
 }
 
 .button:disabled {

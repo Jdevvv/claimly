@@ -1,0 +1,23 @@
+<article class="card">
+  <div class="card-header">
+    <h2>{{ typeLabels[claim().type] }}</h2>
+    <app-claim-status-badge [status]="claim().status" />
+  </div>
+  <p class="muted">
+    Le {{ claim().incidentDate | date }}
+    @if (contractNumber(); as number) {
+      · contrat {{ number }}
+    }
+    · {{ claim().estimatedAmount | currency }}
+  </p>
+  <p>{{ claim().description }}</p>
+  <details>
+    <summary>Historique</summary>
+    <ol>
+      @for (change of claim().history; track $index) {
+        <li>{{ statusLabels[change.status] }}, le {{ change.date | date: 'short' }}</li>
+      }
+    </ol>
+  </details>
+  <ng-content />
+</article>
