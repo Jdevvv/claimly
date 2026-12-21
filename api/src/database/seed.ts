@@ -52,6 +52,12 @@ async function seed(): Promise<void> {
   const { connection } = await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
 
   try {
+    const onlyIfEmpty = process.argv.includes('--if-empty');
+    if (onlyIfEmpty && (await connection.collection('users').countDocuments()) > 0) {
+      console.log('Database already has data, nothing to seed');
+      return;
+    }
+
     // wipe first so we can rerun this without duplicates
     await connection.collection('claims').deleteMany({});
     await connection.collection('users').deleteMany({});

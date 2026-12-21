@@ -14,5 +14,51 @@ services:
       timeout: 5s
       retries: 10
 
+  # runs once and stops, does nothing if there is already data
+  seed:
+    image: claimly-api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    command: ['node', 'dist/database/seed.js', '--if-empty']
+    environment:
+      # the image defaults to production, where seeding is blocked
+      NODE_ENV: development
+      MONGODB_URI: mongodb://mongo:27017/claimly
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # no published port, the browser goes through nginx
+  api:
+    image: claimly-api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/claimly
+    depends_on:
+      mongo:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/health/ready']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    image: claimly-web
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   mongo-data:
