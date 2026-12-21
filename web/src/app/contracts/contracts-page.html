@@ -1,0 +1,33 @@
+<h1>Mes contrats</h1>
+
+@if (contracts.isLoading()) {
+  <p>Chargement…</p>
+} @else if (contracts.error()) {
+  <p class="error" role="alert">Impossible de charger vos contrats.</p>
+} @else {
+  <ul class="cards">
+    @for (contract of contracts.value(); track contract.id) {
+      <li class="card">
+        <div class="card-header">
+          <h2>{{ typeLabels[contract.type] }} · {{ contract.number }}</h2>
+          <span class="badge" [class.badge-success]="contract.active">
+            {{ contract.active ? 'Actif' : 'Inactif' }}
+          </span>
+        </div>
+        <p class="muted">
+          @if (contract.endDate) {
+            Du {{ contract.startDate | date }} au {{ contract.endDate | date }}
+          } @else {
+            Depuis le {{ contract.startDate | date }}
+          }
+        </p>
+        <!-- also shown on ended contracts, the incident may date from when they were active -->
+        <a routerLink="/claims/new" [queryParams]="{ contractId: contract.id }">
+          Déclarer un sinistre
+        </a>
+      </li>
+    } @empty {
+      <li>Aucun contrat.</li>
+    }
+  </ul>
+}

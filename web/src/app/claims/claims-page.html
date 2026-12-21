@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h1>Mes sinistres</h1>
+  <a class="button" routerLink="/claims/new">Déclarer un sinistre</a>
+</div>
+
+@if (claims.isLoading()) {
+  <p>Chargement…</p>
+} @else if (claims.error()) {
+  <p class="error" role="alert">Impossible de charger vos sinistres.</p>
+} @else {
+  <ul class="cards">
+    @for (claim of claims.value()?.items; track claim.id) {
+      <li class="card">
+        <div class="card-header">
+          <h2>{{ typeLabels[claim.type] }}</h2>
+          <app-claim-status-badge [status]="claim.status" />
+        </div>
+        <p class="muted">
+          Le {{ claim.incidentDate | date }}
+          @if (contractNumbers().get(claim.contractId); as number) {
+            · contrat {{ number }}
+          }
+          · {{ claim.estimatedAmount | currency }}
+        </p>
+        <p>{{ claim.description }}</p>
+        <details>
+          <summary>Historique</summary>
+          <ol>
+            @for (change of claim.history; track $index) {
+              <li>{{ statusLabels[change.status] }}, le {{ change.date | date: 'short' }}</li>
+            }
+          </ol>
+        </details>
+      </li>
+    } @empty {
+      <li>Aucun sinistre déclaré.</li>
+    }
+  </ul>
+
+  @if (pageCount() > 1) {
+    <nav class="pagination" aria-label="Pagination">
+      <button type="button" [disabled]="page() === 1" (click)="page.set(page() - 1)">
+        Précédent
+      </button>
+      <span>Page {{ page() }} sur {{ pageCount() }}</span>
+      <button type="button" [disabled]="page() === pageCount()" (click)="page.set(page() + 1)">
+        Suivant
+      </button>
+    </nav>
+  }
+}

@@ -1,0 +1,27 @@
+<header>
+  <a class="brand" routerLink="/">Claimly</a>
+
+  <nav>
+    @if (user().role === 'customer') {
+      <a routerLink="/contracts" routerLinkActive="active">Mes contrats</a>
+      <a routerLink="/claims" routerLinkActive="active">Mes sinistres</a>
+    } @else {
+      <a routerLink="/manager" routerLinkActive="active">Tous les sinistres</a>
+    }
+  </nav>
+
+  <label>
+    Connecté en tant que
+    <select #userSelect (change)="switchUser(userSelect.value)">
+      @for (option of users; track option.id) {
+        <option [value]="option.id" [selected]="option.id === user().id">
+          {{ option.name }} ({{ option.role === 'manager' ? 'gestionnaire' : 'client' }})
+        </option>
+      }
+    </select>
+  </label>
+</header>
+
+<main>
+  <router-outlet />
+</main>
