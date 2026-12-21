@@ -12,6 +12,9 @@ coverage/
 .env.*
 !.env.example
 
+# real secrets, only the example is committed
+k8s/secret.yaml
+
 # logs
 *.log
 
