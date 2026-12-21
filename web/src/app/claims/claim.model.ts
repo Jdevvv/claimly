@@ -15,7 +15,9 @@ export interface StatusChange {
 export interface Claim {
   id: string;
   contractId: string;
+  contractNumber: string | null;
   customerId: string;
+  customerName: string | null;
   type: ClaimType;
   incidentDate: string;
   description: string;

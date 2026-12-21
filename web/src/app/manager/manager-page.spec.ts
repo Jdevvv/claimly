@@ -11,7 +11,9 @@ import { ManagerPage } from './manager-page';
 const claim = (overrides: Partial<Claim>): Claim => ({
   id: 's1',
   contractId: 'c1',
+  contractNumber: 'HOME-0001',
   customerId: 'u1',
+  customerName: 'Alice Martin',
   type: 'FIRE',
   incidentDate: '2024-06-15',
   description: 'Fire in the garage',
@@ -57,6 +59,13 @@ describe('ManagerPage', () => {
     await answerList([claim({}), claim({ id: 's2', status: 'CLOSED', allowedTransitions: [] })]);
 
     expect(actions().map((button) => button.textContent?.trim())).toEqual(['Accepter', 'Refuser']);
+  });
+
+  it('says whose claim it is', async () => {
+    await answerList([claim({})]);
+
+    expect(page.textContent).toContain('Alice Martin');
+    expect(page.textContent).toContain('HOME-0001');
   });
 
   it('goes back to page 1 when the filter changes', async () => {

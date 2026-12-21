@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Types } from 'mongoose';
 import type { ContractsService } from '../contracts/contracts.service.js';
+import type { UsersRepository } from '../users/users.repository.js';
 import {
   ClaimNotFoundError,
   ClaimStatusConflictError,
@@ -15,9 +16,11 @@ const BRUNO_ID = '650000000000000000000002';
 const MANAGER_ID = '650000000000000000000003';
 const CLAIM_ID = '670000000000000000000001';
 
+const CONTRACT_ID = new Types.ObjectId();
+
 const claimInReview: Claim = {
   _id: new Types.ObjectId(CLAIM_ID),
-  contractId: new Types.ObjectId(),
+  contractId: CONTRACT_ID,
   customerId: new Types.ObjectId(ALICE_ID),
   type: 'FIRE',
   incidentDate: new Date('2026-05-01'),
@@ -31,14 +34,19 @@ const claimInReview: Claim = {
 describe('ClaimsService', () => {
   const findById = jest.fn<ClaimsRepository['findById']>();
   const changeStatus = jest.fn<ClaimsRepository['changeStatus']>();
+  const findContracts = jest.fn<ContractsService['findByIds']>();
+  const findUsers = jest.fn<UsersRepository['findByIds']>();
   let service: ClaimsService;
 
   beforeEach(() => {
     jest.resetAllMocks();
     findById.mockResolvedValue(claimInReview);
+    findContracts.mockResolvedValue([]);
+    findUsers.mockResolvedValue([]);
     service = new ClaimsService(
       { findById, changeStatus } as unknown as ClaimsRepository,
-      {} as ContractsService,
+      { findByIds: findContracts } as unknown as ContractsService,
+      { findByIds: findUsers } as unknown as UsersRepository,
     );
   });
 

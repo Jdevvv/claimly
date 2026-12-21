@@ -10,7 +10,8 @@ import { CLAIM_STATUS_LABELS, CLAIM_TYPE_LABELS, type Claim } from './claim.mode
 })
 export class ClaimCard {
   readonly claim = input.required<Claim>();
-  readonly contractNumber = input<string>();
+  // customers don't need to see their own name
+  readonly showCustomer = input(false);
 
   protected readonly typeLabels = CLAIM_TYPE_LABELS;
   protected readonly statusLabels = CLAIM_STATUS_LABELS;

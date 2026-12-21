@@ -60,7 +60,12 @@ describe('POST /claims', () => {
   it('creates the claim and stores it', async () => {
     const response = await declare(validClaim).expect(201);
 
-    expect(response.body).toMatchObject({ ...validClaim, status: 'DECLARED' });
+    expect(response.body).toMatchObject({
+      ...validClaim,
+      status: 'DECLARED',
+      contractNumber: 'H-1',
+      customerName: 'Alice',
+    });
     expect(await db.collection('claims').findOne()).toMatchObject({
       customerId: ALICE_ID,
       contractId: ALICE_CONTRACT_ID,

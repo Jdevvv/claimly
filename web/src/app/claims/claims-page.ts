@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { ContractsApi } from '../contracts/contracts.api';
 import { Pagination } from '../shared/pagination';
 import { ClaimCard } from './claim-card';
 import { ClaimsApi } from './claims.api';
@@ -15,7 +14,6 @@ const PAGE_SIZE = 10;
 })
 export class ClaimsPage {
   private readonly claimsApi = inject(ClaimsApi);
-  private readonly contractsApi = inject(ContractsApi);
 
   protected readonly page = signal(1);
 
@@ -23,19 +21,6 @@ export class ClaimsPage {
     params: () => ({ page: this.page(), limit: PAGE_SIZE }),
     stream: ({ params }) => this.claimsApi.list(params),
   });
-
-  private readonly contracts = rxResource({ stream: () => this.contractsApi.list() });
-
-  // the claim only has a contract id, but customers know their contract by its number
-  // hasValue() matters, reading value() on a failed resource throws
-  protected readonly contractNumbers = computed(
-    () =>
-      new Map(
-        this.contracts.hasValue()
-          ? this.contracts.value().map((contract) => [contract.id, contract.number])
-          : [],
-      ),
-  );
 
   protected readonly pageCount = computed(() =>
     this.claims.hasValue() ? Math.max(1, Math.ceil(this.claims.value().total / PAGE_SIZE)) : 1,

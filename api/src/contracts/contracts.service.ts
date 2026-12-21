@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Types } from 'mongoose';
 import { toDay, todayInFrance } from '../common/day.js';
 import { ContractNotFoundError } from './contract.errors.js';
 import { isContractActiveOn } from './contract.rules.js';
@@ -22,6 +23,10 @@ export class ContractsService {
     const contracts = await this.contractsRepository.findByCustomer(customerId);
     const today = todayInFrance();
     return contracts.map((contract) => toResponse(contract, today));
+  }
+
+  findByIds(ids: Types.ObjectId[]): Promise<Contract[]> {
+    return this.contractsRepository.findByIds(ids);
   }
 
   // same error for a missing contract and someone else's, so ids can't be probed

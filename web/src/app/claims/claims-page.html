@@ -11,10 +11,7 @@
   <ul class="cards">
     @for (claim of claims.value()?.items; track claim.id) {
       <li>
-        <app-claim-card
-          [claim]="claim"
-          [contractNumber]="contractNumbers().get(claim.contractId)"
-        />
+        <app-claim-card [claim]="claim" />
       </li>
     } @empty {
       <li>Aucun sinistre déclaré.</li>

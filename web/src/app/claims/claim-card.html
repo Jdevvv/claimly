@@ -3,9 +3,12 @@
     <h2>{{ typeLabels[claim().type] }}</h2>
     <app-claim-status-badge [status]="claim().status" />
   </div>
+  @if (showCustomer() && claim().customerName; as name) {
+    <p>{{ name }}</p>
+  }
   <p class="muted">
     Le {{ claim().incidentDate | date }}
-    @if (contractNumber(); as number) {
+    @if (claim().contractNumber; as number) {
       · contrat {{ number }}
     }
     · {{ claim().estimatedAmount | currency }}

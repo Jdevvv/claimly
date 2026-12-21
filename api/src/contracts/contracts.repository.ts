@@ -15,6 +15,13 @@ export class ContractsRepository {
       .exec();
   }
 
+  findByIds(ids: Types.ObjectId[]): Promise<Contract[]> {
+    return this.contractModel
+      .find({ _id: { $in: ids } })
+      .lean<Contract[]>()
+      .exec();
+  }
+
   findOneForCustomer(id: string, customerId: string): Promise<Contract | null> {
     return this.contractModel
       .findOne({ _id: new Types.ObjectId(id), customerId: new Types.ObjectId(customerId) })

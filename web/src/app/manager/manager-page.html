@@ -20,7 +20,7 @@
   <ul class="cards">
     @for (claim of claims.value().items; track claim.id) {
       <li>
-        <app-claim-card [claim]="claim">
+        <app-claim-card [claim]="claim" [showCustomer]="true">
           @if (claim.allowedTransitions.length > 0) {
             <div class="actions">
               @for (next of claim.allowedTransitions; track next) {
